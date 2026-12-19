@@ -1,0 +1,503 @@
+{
+  "info": {
+    "_postman_id": "75063915-518e-425a-bf10-8e18451c14a0",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60910744",
+    "_collection_link": "https://go.postman.co/collection/60910744-75063915-518e-425a-bf10-8e18451c14a0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Nissi_API_Testing",
+      "item": [
+        {
+          "name": "API_001_Get_All_Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_002_Get_Valid_Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/01MA4KTEAWMEC37VCMNAD42GV3",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "01MA4KTEAWMEC37VCMNAD42GV3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_003_Invalid_Product_ID.",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/invalid123",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "invalid123"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_004_Create_Product_Empty_Body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_005_Login_Invalid_Credentials",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/users/login",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_007_Register_User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Nissi Test User\",\r\n  \"email\": \"nissi.test2026@example.com\",\r\n  \"password\": \"NissiTest@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/users/register",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_008_Valid_Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Authentication token received\", function () {",
+                  "    pm.expect(response.data.token).to.exist;",
+                  "});",
+                  "",
+                  "pm.environment.set(\"authToken\", response.data.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"nissi.test2026@example.com\",\r\n  \"password\": \"NissiTest@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/users/login",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_009_Create_Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Nissi API Testing\",\r\n  \"description\": \"Testing Create Note API using Postman\",\r\n  \"category\": \"Work\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PI_010_Get_All_Notes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_011_Get_Single_Note",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "609668b5d05e4bfe936a8b6543c1f5ca0f7558661d5348c68f863a07dc99d423",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_012_Update_Note",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-auth-token",
+                "value": "\t\t609668b5d05e4bfe936a8b6543c1f5ca0f7558661d5348c68f863a07dc99d423",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Nissi API Testing Updated\",\r\n  \"description\": \"Testing Update Note API using Postman\",\r\n  \"category\": \"Work\",\r\n  \"completed\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes/6b2643c2d8a0010267b976ba",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes",
+                "6b2643c2d8a0010267b976ba"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_013_Delete_Note",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "\t609668b5d05e4bfe936a8b6543c1f5ca0f7558661d5348c68f863a07dc99d423",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes/6b2643c2d8a0010267b976ba",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes",
+                "6b2643c2d8a0010267b976ba"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_014_Verify_Deleted_Note",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "609668b5d05e4bfe936a8b6543c1f5ca0f7558661d5348c68f863a07dc99d423",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://practice.expandtesting.com/notes/api/notes/6b2643c2d8a0010267b976ba",
+              "protocol": "https",
+              "host": [
+                "practice",
+                "expandtesting",
+                "com"
+              ],
+              "path": [
+                "notes",
+                "api",
+                "notes",
+                "6b2643c2d8a0010267b976ba"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "API_015_Get_Note_Invalid_ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "\t609668b5d05e4bfe936a8b6543c1f5ca0f7558661d5348c68f863a07dc99d423",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://practice.expandtesting.com/notes/api/notes/invalid123",
+          "protocol": "https",
+          "host": [
+            "practice",
+            "expandtesting",
+            "com"
+          ],
+          "path": [
+            "notes",
+            "api",
+            "notes",
+            "invalid123"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login with Invalid Credentials",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"wronguser@example.com\",\r\n  \"password\": \"WrongPassword123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://practice.expandtesting.com/notes/api/users/login",
+          "protocol": "https",
+          "host": [
+            "practice",
+            "expandtesting",
+            "com"
+          ],
+          "path": [
+            "notes",
+            "api",
+            "users",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_017 – Get Notes Without Authentication",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
